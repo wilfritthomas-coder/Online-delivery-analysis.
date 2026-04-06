@@ -1,0 +1,144 @@
+================================================================================
+  TASK EXPLANATION — ONLINE DELIVERY ANALYSIS
+================================================================================
+
+TASK TITLE
+----------
+Online Delivery Analysis
+
+TASK OBJECTIVES
+---------------
+This analysis is divided into two clearly defined sub-tasks:
+
+  SUB-TASK 1:  Determine the percentage of restaurants that offer online delivery.
+  SUB-TASK 2:  Compare the average ratings of restaurants with and without
+               online delivery.
+
+--------------------------------------------------------------------------------
+
+DATASET DESCRIPTION
+--------------------
+The dataset used for this analysis is a restaurant industry dataset containing
+9,551 restaurant records across 21 feature columns. The key columns used for
+this task are:
+
+  • "Has Online delivery"
+      A binary categorical column ('Yes' / 'No') indicating whether a restaurant
+      offers online delivery.
+
+  • "Aggregate rating"
+      A numerical column (0.0 to 5.0) representing the restaurant's overall
+      customer rating.
+
+--------------------------------------------------------------------------------
+
+METHODOLOGY
+-----------
+
+STEP 1 — DATA LOADING & INSPECTION
+   The dataset was loaded using the pandas library. Initial inspection confirmed
+   the shape, column types, and null value counts. No missing values were found
+   in the two key columns.
+
+STEP 2 — DELIVERY PERCENTAGE CALCULATION
+   The "Has Online delivery" column was used to separate restaurants into two
+   groups: those offering delivery ('Yes') and those not offering delivery ('No').
+   Percentage values were computed as:
+
+       Percentage = (Count in group / Total restaurants) × 100
+
+STEP 3 — RATING COMPARISON
+   For each group ('Yes' and 'No'), descriptive statistics were computed for the
+   "Aggregate rating" column, including:
+     - Mean (average), Median, Standard Deviation, Minimum, Maximum
+
+   The mean rating of each group was then compared to determine which group
+   performs better on customer satisfaction metrics.
+
+STEP 4 — RATING BAND ANALYSIS
+   Restaurants were further segmented into six rating bands to understand the
+   distribution of ratings within each delivery group:
+     Bands: < 2.0 | 2.0–3.0 | 3.0–3.5 | 3.5–4.0 | 4.0–4.5 | 4.5–5.0
+
+STEP 5 — VISUALISATION
+   Four publication-ready charts were generated and saved to the outputs/ folder:
+     1. Pie chart (delivery share) + Bar chart (average ratings)
+     2. KDE distribution plot (rating density for both groups)
+     3. Grouped bar chart (rating bands comparison)
+     4. Box plot (rating spread comparison)
+
+--------------------------------------------------------------------------------
+
+RESULTS SUMMARY
+---------------
+
+  ┌─────────────────────────────────────────────────────────────┐
+  │  DELIVERY COVERAGE                                          │
+  │                                                             │
+  │  Total Restaurants       :  9,551                          │
+  │  With Online Delivery    :  2,451  (25.66%)                │
+  │  Without Online Delivery :  7,100  (74.34%)                │
+  └─────────────────────────────────────────────────────────────┘
+
+  ┌─────────────────────────────────────────────────────────────┐
+  │  RATING COMPARISON                                          │
+  │                                                             │
+  │  Avg Rating — With Delivery    :  3.25 / 5.0               │
+  │  Avg Rating — Without Delivery :  2.46 / 5.0               │
+  │  Difference                    :  +0.78 points             │
+  │                                                             │
+  │  → Delivery restaurants are rated 0.78 points higher.      │
+  └─────────────────────────────────────────────────────────────┘
+
+--------------------------------------------------------------------------------
+
+INSIGHTS & INTERPRETATION
+--------------------------
+
+1. MINORITY COVERAGE
+   Only 25.66% of restaurants in the dataset offer online delivery. This means
+   approximately 3 in 4 restaurants are not leveraging digital delivery channels,
+   suggesting significant market opportunity.
+
+2. RATING ADVANTAGE FOR DELIVERY RESTAURANTS
+   Restaurants with online delivery consistently receive higher customer ratings.
+   The average rating gap of 0.78 points is substantial on a 5-point scale.
+
+3. POSSIBLE EXPLANATIONS FOR THE RATING GAP
+   Several factors could contribute to this difference:
+
+   a) OPERATIONAL MATURITY: Restaurants that have invested in delivery
+      infrastructure tend to be better organised overall, which may translate
+      to better service quality.
+
+   b) CUSTOMER ENGAGEMENT: Delivery platforms encourage customers to leave
+      reviews, increasing feedback volume and visibility.
+
+   c) SELECTION BIAS: Higher-rated, more established restaurants may be more
+      likely to have adopted delivery services early, creating a correlation
+      rather than a direct causal relationship.
+
+4. PRACTICAL RECOMMENDATION
+   The data suggests a positive relationship between online delivery adoption
+   and customer satisfaction. Restaurants without delivery may consider exploring
+   delivery integration as part of a broader strategy to enhance customer
+   experience and perceived quality.
+
+--------------------------------------------------------------------------------
+
+FILES IN THIS PROJECT
+---------------------
+
+  Online_Delivery_Analysis.ipynb    → Jupyter Notebook with full analysis
+  analysis.py                       → Standalone Python script
+  dataset.csv                       → Source data
+  README.md                         → Project overview and instructions
+  TASK_EXPLANATION.txt              → This file
+  outputs/figure1_overview.png      → Pie + Bar chart
+  outputs/figure2_kde_distribution.png → Rating density curves
+  outputs/figure3_rating_bands.png  → Rating band grouped bar chart
+  outputs/figure4_boxplot.png       → Box plot of rating spread
+
+================================================================================
+  END OF TASK EXPLANATION
+================================================================================
